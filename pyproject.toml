@@ -1,0 +1,55 @@
+[project]
+name = "sepsis-synth"
+version = "0.8.0"
+description = "Educational synthetic patient time-series generator, validator and preprocessor for early sepsis prediction experiments. Not clinically validated."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.168.4",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pydantic>=2.14.4",
+    "scikit-learn>=1.5",
+    "scipy>=1.11",
+    "shap>=0.54.1",
+    "uvicorn>=0.58.0",
+    "xgboost-cpu>=2.0",
+]
+
+[project.scripts]
+sepsis-synth = "sepsis_synth.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sepsis_synth", "src/sepsisguard", "backend/sepsisguard_api"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = ["frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "NPY", "PD", "RUF"]
+# scikit-learn's estimator API names the feature matrix `X` by convention.
+ignore = ["N803", "N806"]
+
+[tool.ruff.lint.per-file-ignores]
+# ShapExplanation.values is a NumPy array attribute, not pandas' `.values` accessor.
+"src/sepsis_synth/explain_*.py" = ["PD011"]
+"tests/test_explain_*.py" = ["PD011"]

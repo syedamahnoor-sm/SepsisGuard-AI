@@ -1,0 +1,126 @@
+# ---- Data: never commit real or derived patient data ----
+data/restricted/**
+!data/restricted/README.md
+# Generated synthetic data is reproducible from code; keep only the folder marker.
+data/synthetic/**
+!data/synthetic/.gitkeep
+*.psv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.csv.gz
+
+# ---- Model artifacts, experiment runs, generated reports ----
+artifacts/**
+!artifacts/models/.gitkeep
+!artifacts/runs/.gitkeep
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.ubj
+*.cbm
+mlruns/
+reports/figures/**
+!reports/figures/.gitkeep
+reports/generated/
+
+# ---- Secrets & credentials ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials*.json
+.netrc
+
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ---- Notebooks ----
+.ipynb_checkpoints/
+
+# ---- Frontend ----
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+.vscode/
+.idea/
+
+# Local data archives, session recordings and browser test output
+archive.zip
+.claude-logs/
+.claude/settings.local.json
+.trajector/
+playwright-report/
+test-results/
+
+# Synthetic application exclusions
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+*.csv
+*.parquet
+outputs/
+
+# Phase 8 frontend: local runtimes, dependencies and generated output (never committed)
+frontend/.tools/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+frontend/e2e/.data/
+frontend/*.tsbuildinfo
+frontend/tsconfig*.tsbuildinfo
+
+.venv-windows/
+
+# Local browser evidence and SQLite state
+docs/screenshots/
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db
+
+.claude/
+.codex/
+.agents/
+*.jsonl
+*.log
+*.zip
+*.tmp
+
+# Local dependency and tool caches
+node_modules/
+.npm/
+.npm-cache/
