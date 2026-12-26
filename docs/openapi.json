@@ -1,0 +1,4849 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "sepsis_synth API",
+    "description": "\nLocal-only backend for the **sepsis_synth** educational prototype.\n\n* Interactive patient data and predictions are **synthetic**. The PhysioNet endpoint\n  serves aggregate research results. This prototype is not clinically validated.\n* No authentication is implemented: the server binds to localhost only and is intended for\n  a single local user.\n* Errors use one envelope: `{\"error\": {\"code\", \"message\", \"details\", \"request_id\"}}`.\n",
+    "version": "0.8.0"
+  },
+  "paths": {
+    "/api/v1/research/physionet": {
+      "get": {
+        "tags": [
+          "research"
+        ],
+        "summary": "Physionet Research",
+        "description": "Aggregate research report. Interactive models and patient data remain synthetic.",
+        "operationId": "physionet_research_api_v1_research_physionet_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhysioNetSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Health",
+        "description": "Liveness: the process is running (does not check artifacts).",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ready": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Ready",
+        "description": "Readiness: storage and at least one verified model available (503 otherwise).",
+        "operationId": "ready_api_v1_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/preferences": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Get Preferences",
+        "operationId": "get_preferences_api_v1_preferences_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Preferences Api V1 Preferences Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Put Preferences",
+        "description": "Set preferences; ``null`` clears a key. Referenced IDs must exist.",
+        "operationId": "put_preferences_api_v1_preferences_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Preferences"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Put Preferences Api V1 Preferences Put"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/refresh": {
+      "post": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Refresh",
+        "description": "Re-scan the trusted model, text-model and report directories. Requires a JSON\nbody (``{}``), so a cross-site page cannot trigger it with a simple request.",
+        "operationId": "refresh_api_v1_admin_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Refresh Api V1 Admin Refresh Post"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "tags": [
+          "models"
+        ],
+        "summary": "List Models",
+        "operationId": "list_models_api_v1_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Models Api V1 Models Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/{model_id}": {
+      "get": {
+        "tags": [
+          "models"
+        ],
+        "summary": "Get Model",
+        "operationId": "get_model_api_v1_models__model_id__get",
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+              "title": "Model Id"
+            }
+          },
+          {
+            "name": "deep_provenance",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Regenerate the training cohort and re-check the split and every background value (slower).",
+              "default": false,
+              "title": "Deep Provenance"
+            },
+            "description": "Regenerate the training cohort and re-check the split and every background value (slower)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Model Api V1 Models  Model Id  Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/predict": {
+      "post": {
+        "tags": [
+          "prediction"
+        ],
+        "summary": "Predict",
+        "description": "Risk for one observation **without history** (flagged ``single_observation``).",
+        "operationId": "predict_api_v1_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/predict/history": {
+      "post": {
+        "tags": [
+          "prediction"
+        ],
+        "summary": "Predict History",
+        "description": "Causal risk at each timestamp of one patient's history.",
+        "operationId": "predict_history_api_v1_predict_history_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoryPredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/predict/batch": {
+      "post": {
+        "tags": [
+          "prediction"
+        ],
+        "summary": "Predict Batch",
+        "description": "Several patients' histories (bounded by max_batch_patients / max_batch_rows).",
+        "operationId": "predict_batch_api_v1_predict_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchPredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Predict Batch Api V1 Predict Batch Post"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/cohorts/generate": {
+      "post": {
+        "tags": [
+          "patients"
+        ],
+        "summary": "Generate Cohort",
+        "description": "Generate and register a synthetic cohort (stored as its configuration).",
+        "operationId": "generate_cohort_api_v1_cohorts_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CohortGenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cohort"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/cohorts": {
+      "get": {
+        "tags": [
+          "patients"
+        ],
+        "summary": "List Cohorts",
+        "operationId": "list_cohorts_api_v1_cohorts_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Page size (<= max_page_size).",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Page size (<= max_page_size)."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Cohorts Api V1 Cohorts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cohorts/{cohort_id}": {
+      "get": {
+        "tags": [
+          "patients"
+        ],
+        "summary": "Get Cohort",
+        "operationId": "get_cohort_api_v1_cohorts__cohort_id__get",
+        "parameters": [
+          {
+            "name": "cohort_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^coh-[0-9a-f]{12}$",
+              "title": "Cohort Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cohort"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/patients": {
+      "get": {
+        "tags": [
+          "patients"
+        ],
+        "summary": "List Patients",
+        "operationId": "list_patients_api_v1_patients_get",
+        "parameters": [
+          {
+            "name": "cohort_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^coh-[0-9a-f]{12}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Default: preferred or first cohort.",
+              "title": "Cohort Id"
+            },
+            "description": "Default: preferred or first cohort."
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9-]{1,16}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Patient-ID substring (search).",
+              "title": "Q"
+            },
+            "description": "Patient-ID substring (search)."
+          },
+          {
+            "name": "min_age",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 120,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Age"
+            }
+          },
+          {
+            "name": "max_age",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 120,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Age"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Page size (<= max_page_size).",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Page size (<= max_page_size)."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Patients Api V1 Patients Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/patients/{patient_id}": {
+      "get": {
+        "tags": [
+          "patients"
+        ],
+        "summary": "Get Patient",
+        "description": "Patient summary. Outcomes are in ``retrospective`` (never model inputs).",
+        "operationId": "get_patient_api_v1_patients__patient_id__get",
+        "parameters": [
+          {
+            "name": "patient_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^SYN-\\d{5}$",
+              "title": "Patient Id"
+            }
+          },
+          {
+            "name": "cohort_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^coh-[0-9a-f]{12}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Default: preferred or first cohort.",
+              "title": "Cohort Id"
+            },
+            "description": "Default: preferred or first cohort."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Patient Api V1 Patients  Patient Id  Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/patients/{patient_id}/observations": {
+      "get": {
+        "tags": [
+          "patients"
+        ],
+        "summary": "Patient Observations",
+        "operationId": "patient_observations_api_v1_patients__patient_id__observations_get",
+        "parameters": [
+          {
+            "name": "patient_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^SYN-\\d{5}$",
+              "title": "Patient Id"
+            }
+          },
+          {
+            "name": "cohort_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^coh-[0-9a-f]{12}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Default: preferred or first cohort.",
+              "title": "Cohort Id"
+            },
+            "description": "Default: preferred or first cohort."
+          },
+          {
+            "name": "include_labels",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return retrospective labels in a separate object.",
+              "default": false,
+              "title": "Include Labels"
+            },
+            "description": "Also return retrospective labels in a separate object."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Page size (<= max_page_size).",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Page size (<= max_page_size)."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Patient Observations Api V1 Patients  Patient Id  Observations Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/patients/{patient_id}/anomalies": {
+      "get": {
+        "tags": [
+          "unsupervised"
+        ],
+        "summary": "Patient Anomalies",
+        "description": "IQR anomaly status per observation, with retrospective injected-artifact flags.",
+        "operationId": "patient_anomalies_api_v1_patients__patient_id__anomalies_get",
+        "parameters": [
+          {
+            "name": "patient_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^SYN-\\d{5}$",
+              "title": "Patient Id"
+            }
+          },
+          {
+            "name": "cohort_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^coh-[0-9a-f]{12}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Default: preferred or first cohort.",
+              "title": "Cohort Id"
+            },
+            "description": "Default: preferred or first cohort."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Patient Anomalies Api V1 Patients  Patient Id  Anomalies Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/simulations": {
+      "post": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Create Simulation",
+        "operationId": "create_simulation_api_v1_simulations_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "List Simulations",
+        "operationId": "list_simulations_api_v1_simulations_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Page size (<= max_page_size).",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Page size (<= max_page_size)."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Simulations Api V1 Simulations Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/simulations/{session_id}": {
+      "get": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Simulation State",
+        "operationId": "simulation_state_api_v1_simulations__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sim-[0-9a-f]{16}$",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Delete Simulation",
+        "operationId": "delete_simulation_api_v1_simulations__session_id__delete",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sim-[0-9a-f]{16}$",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/simulations/{session_id}/sync": {
+      "post": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Sync Simulation",
+        "description": "Apply elapsed wall-clock steps of a running session; a no-op otherwise.\n\nGET requests never advance the replay clock or record alerts; polling clients call\nthis while a session is running.",
+        "operationId": "sync_simulation_api_v1_simulations__session_id__sync_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sim-[0-9a-f]{16}$",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/simulations/{session_id}/step": {
+      "post": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Step Simulation",
+        "description": "Reveal ``steps`` x ``step_hours`` more simulated hours (bounded per request).",
+        "operationId": "step_simulation_api_v1_simulations__session_id__step_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sim-[0-9a-f]{16}$",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationStep"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/simulations/{session_id}/{action}": {
+      "post": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Control Simulation",
+        "description": "start/resume run the lazy clock; pause stops it; reset rewinds and clears alerts.",
+        "operationId": "control_simulation_api_v1_simulations__session_id___action__post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sim-[0-9a-f]{16}$",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "action",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "start",
+                "pause",
+                "resume",
+                "reset"
+              ],
+              "type": "string",
+              "title": "Action"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/simulations/{session_id}/speed": {
+      "put": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Simulation Speed",
+        "operationId": "simulation_speed_api_v1_simulations__session_id__speed_put",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sim-[0-9a-f]{16}$",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationSpeed"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/simulations/{session_id}/patients/{patient_id}/observations": {
+      "get": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Simulation Observations",
+        "description": "Observations revealed so far (never beyond current_time).",
+        "operationId": "simulation_observations_api_v1_simulations__session_id__patients__patient_id__observations_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sim-[0-9a-f]{16}$",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "patient_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^SYN-\\d{5}$",
+              "title": "Patient Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Page size (<= max_page_size).",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Page size (<= max_page_size)."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Simulation Observations Api V1 Simulations  Session Id  Patients  Patient Id  Observations Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/simulations/{session_id}/patients/{patient_id}/risk": {
+      "get": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Simulation Risk",
+        "operationId": "simulation_risk_api_v1_simulations__session_id__patients__patient_id__risk_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sim-[0-9a-f]{16}$",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "patient_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^SYN-\\d{5}$",
+              "title": "Patient Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Simulation Risk Api V1 Simulations  Session Id  Patients  Patient Id  Risk Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/simulations/{session_id}/patients/{patient_id}/explain": {
+      "post": {
+        "tags": [
+          "explain"
+        ],
+        "summary": "Simulation Explain",
+        "description": "Explain the current prediction using only revealed observations.",
+        "operationId": "simulation_explain_api_v1_simulations__session_id__patients__patient_id__explain_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sim-[0-9a-f]{16}$",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "patient_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^SYN-\\d{5}$",
+              "title": "Patient Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Simulation Explain Api V1 Simulations  Session Id  Patients  Patient Id  Explain Post"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/alerts": {
+      "get": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "List Alerts",
+        "operationId": "list_alerts_api_v1_alerts_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sim-[0-9a-f]{16}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "patient_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^SYN-\\d{5}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Patient Id"
+            }
+          },
+          {
+            "name": "risk_category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z_]{1,32}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Risk Category"
+            }
+          },
+          {
+            "name": "acknowledged",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Acknowledged"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Page size (<= max_page_size).",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Page size (<= max_page_size)."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Alerts Api V1 Alerts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{alert_id}": {
+      "get": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Get Alert",
+        "operationId": "get_alert_api_v1_alerts__alert_id__get",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Alert Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Alert"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{alert_id}/acknowledge": {
+      "post": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Acknowledge Alert",
+        "description": "Idempotent: the first acknowledgement time and note are kept.",
+        "operationId": "acknowledge_alert_api_v1_alerts__alert_id__acknowledge_post",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Alert Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcknowledgeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Alert"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/explain/prediction": {
+      "post": {
+        "tags": [
+          "explain"
+        ],
+        "summary": "Explain Prediction",
+        "description": "Schema-6.0 local explanation of one prediction from a patient history.",
+        "operationId": "explain_prediction_api_v1_explain_prediction_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplainPredictionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Explain Prediction Api V1 Explain Prediction Post"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/explain/trajectory": {
+      "post": {
+        "tags": [
+          "explain"
+        ],
+        "summary": "Explain Trajectory",
+        "operationId": "explain_trajectory_api_v1_explain_trajectory_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplainTrajectoryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          },
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobAccepted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/explain/global/{model_id}": {
+      "get": {
+        "tags": [
+          "explain"
+        ],
+        "summary": "Explain Global",
+        "description": "Mean |SHAP| on held-out rows (cached per artifact hash and configuration).",
+        "operationId": "explain_global_api_v1_explain_global__model_id__get",
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobAccepted"
+                }
+              }
+            },
+            "description": "Accepted"
+          }
+        }
+      }
+    },
+    "/api/v1/explain/text": {
+      "post": {
+        "tags": [
+          "explain"
+        ],
+        "summary": "Explain Text",
+        "operationId": "explain_text_api_v1_explain_text_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Explain Text Api V1 Explain Text Post"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/jobs": {
+      "get": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "List Jobs",
+        "operationId": "list_jobs_api_v1_jobs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Jobs Api V1 Jobs Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Get Job",
+        "operationId": "get_job_api_v1_jobs__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^job-[0-9a-f]{16}$",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Cancel Job",
+        "operationId": "cancel_job_api_v1_jobs__job_id__delete",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^job-[0-9a-f]{16}$",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/nlp/models": {
+      "get": {
+        "tags": [
+          "nlp"
+        ],
+        "summary": "Nlp Models",
+        "operationId": "nlp_models_api_v1_nlp_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Nlp Models Api V1 Nlp Models Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nlp/classify": {
+      "post": {
+        "tags": [
+          "nlp"
+        ],
+        "summary": "Nlp Classify",
+        "operationId": "nlp_classify_api_v1_nlp_classify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Nlp Classify Api V1 Nlp Classify Post"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/nlp/concepts": {
+      "post": {
+        "tags": [
+          "nlp"
+        ],
+        "summary": "Nlp Concepts",
+        "operationId": "nlp_concepts_api_v1_nlp_concepts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Nlp Concepts Api V1 Nlp Concepts Post"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/nlp/explain": {
+      "post": {
+        "tags": [
+          "nlp"
+        ],
+        "summary": "Nlp Explain",
+        "operationId": "nlp_explain_api_v1_nlp_explain_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Nlp Explain Api V1 Nlp Explain Post"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/unsupervised/{section}": {
+      "get": {
+        "tags": [
+          "unsupervised"
+        ],
+        "summary": "Unsupervised Section",
+        "description": "Saved Phase 4 results (latest unsupervised report unless report_id is given).\nAgglomerative clustering and DBSCAN have no prediction for unseen data.",
+        "operationId": "unsupervised_section_api_v1_unsupervised__section__get",
+        "parameters": [
+          {
+            "name": "section",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "clustering",
+                "cluster_profiles",
+                "k_selection",
+                "pca",
+                "anomaly",
+                "summary"
+              ],
+              "type": "string",
+              "title": "Section"
+            }
+          },
+          {
+            "name": "report_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Report Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/anomaly/detector": {
+      "get": {
+        "tags": [
+          "unsupervised"
+        ],
+        "summary": "Anomaly Detector",
+        "operationId": "anomaly_detector_api_v1_anomaly_detector_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Anomaly Detector Api V1 Anomaly Detector Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/anomaly/score": {
+      "post": {
+        "tags": [
+          "unsupervised"
+        ],
+        "summary": "Anomaly Score",
+        "description": "Per-observation status: invalid_observation / statistical_anomaly / within_fences.",
+        "operationId": "anomaly_score_api_v1_anomaly_score_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnomalyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Anomaly Score Api V1 Anomaly Score Post"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/reports": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Analytics Reports",
+        "operationId": "analytics_reports_api_v1_analytics_reports_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Analytics Reports Api V1 Analytics Reports Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/reports/{report_id}/{section}": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Analytics Section",
+        "operationId": "analytics_section_api_v1_analytics_reports__report_id___section__get",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+              "title": "Report Id"
+            }
+          },
+          {
+            "name": "section",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Section"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/models/{model_id}/curves": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Analytics Curves",
+        "description": "ROC, PR and calibration on the model's held-out test split (needs provenance).",
+        "operationId": "analytics_curves_api_v1_analytics_models__model_id__curves_get",
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/summary": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Dashboard",
+        "operationId": "dashboard_api_v1_dashboard_summary_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^sim-[0-9a-f]{16}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "model_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Dashboard Api V1 Dashboard Summary Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "413": {
+            "description": "Limit exceeded"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Capacity exceeded"
+          },
+          "503": {
+            "description": "Model, data or artifact unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/disclaimer": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Disclaimer",
+        "operationId": "disclaimer_api_v1_disclaimer_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Disclaimer Api V1 Disclaimer Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/limits": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Limits",
+        "description": "Request limits currently enforced by this server, so clients can bound their forms\ninstead of hard-coding values. Numbers only (no paths or environment).",
+        "operationId": "limits_api_v1_limits_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Limits Api V1 Limits Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AcknowledgeRequest": {
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AcknowledgeRequest"
+      },
+      "Alert": {
+        "properties": {
+          "alert_id": {
+            "type": "integer",
+            "title": "Alert Id"
+          },
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "patient_id": {
+            "type": "string",
+            "title": "Patient Id"
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "observation_time": {
+            "type": "string",
+            "title": "Observation Time"
+          },
+          "probability": {
+            "type": "number",
+            "title": "Probability"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          },
+          "risk_category": {
+            "type": "string",
+            "title": "Risk Category"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "acknowledged_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged At"
+          },
+          "acknowledged_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged Note"
+          },
+          "kind": {
+            "type": "string",
+            "const": "model_risk_alert",
+            "title": "Kind",
+            "default": "model_risk_alert"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": "Model risk alert from synthetic data; not a diagnosis and not a treatment recommendation."
+          }
+        },
+        "type": "object",
+        "required": [
+          "alert_id",
+          "session_id",
+          "patient_id",
+          "model_id",
+          "model_version",
+          "observation_time",
+          "probability",
+          "threshold",
+          "risk_category",
+          "created_at",
+          "acknowledged_at",
+          "acknowledged_note"
+        ],
+        "title": "Alert"
+      },
+      "AnomalyRequest": {
+        "properties": {
+          "patient_id": {
+            "type": "string",
+            "pattern": "^SYN-\\d{5}$",
+            "title": "Patient Id",
+            "description": "Synthetic identifier SYN-NNNNN."
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "type": "array",
+            "maxItems": 20000,
+            "minItems": 1,
+            "title": "Observations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "patient_id",
+          "observations"
+        ],
+        "title": "AnomalyRequest"
+      },
+      "AnomalyRow": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "validation_flag_fraction": {
+            "type": "number",
+            "title": "Validation Flag Fraction"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method",
+          "validation_flag_fraction"
+        ],
+        "title": "AnomalyRow"
+      },
+      "BatchPredictRequest": {
+        "properties": {
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id",
+            "description": "Registry model ID; omitted = preferred/default model."
+          },
+          "patients": {
+            "items": {
+              "$ref": "#/components/schemas/PatientHistory"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Patients"
+          },
+          "output": {
+            "type": "string",
+            "enum": [
+              "all",
+              "last"
+            ],
+            "title": "Output",
+            "default": "last"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "patients"
+        ],
+        "title": "BatchPredictRequest"
+      },
+      "ClusterRow": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "n_clusters": {
+            "type": "integer",
+            "title": "N Clusters"
+          },
+          "silhouette": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Silhouette"
+          },
+          "davies_bouldin": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Davies Bouldin"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method",
+          "n_clusters",
+          "silhouette",
+          "davies_bouldin"
+        ],
+        "title": "ClusterRow"
+      },
+      "Cohort": {
+        "properties": {
+          "cohort_id": {
+            "type": "string",
+            "title": "Cohort Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "generator": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Generator"
+          },
+          "fingerprint": {
+            "type": "string",
+            "title": "Fingerprint"
+          },
+          "n_patients": {
+            "type": "integer",
+            "title": "N Patients"
+          },
+          "n_observations": {
+            "type": "integer",
+            "title": "N Observations"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "training_overlap": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Training Overlap",
+            "description": "Model IDs whose training data came from this exact cohort definition."
+          }
+        },
+        "type": "object",
+        "required": [
+          "cohort_id",
+          "name",
+          "generator",
+          "fingerprint",
+          "n_patients",
+          "n_observations",
+          "created_at"
+        ],
+        "title": "Cohort"
+      },
+      "CohortGenerateRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9 _.-]+$",
+            "title": "Name"
+          },
+          "n_patients": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "N Patients"
+          },
+          "hours": {
+            "type": "integer",
+            "maximum": 240.0,
+            "minimum": 6.0,
+            "title": "Hours",
+            "default": 48
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed"
+          },
+          "deterioration_fraction": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Deterioration Fraction",
+            "default": 0.3
+          },
+          "missing_rate": {
+            "type": "number",
+            "maximum": 0.5,
+            "minimum": 0.0,
+            "title": "Missing Rate",
+            "default": 0.05
+          },
+          "abnormal_rate": {
+            "type": "number",
+            "maximum": 0.1,
+            "minimum": 0.0,
+            "title": "Abnormal Rate",
+            "default": 0.01
+          },
+          "pre_onset_signal": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Pre Onset Signal",
+            "default": 0.15
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "n_patients",
+          "seed"
+        ],
+        "title": "CohortGenerateRequest"
+      },
+      "EarlyWarningSummary": {
+        "properties": {
+          "observed_label_transitions": {
+            "type": "integer",
+            "title": "Observed Label Transitions"
+          },
+          "left_censored_label_transitions": {
+            "type": "integer",
+            "title": "Left Censored Label Transitions"
+          },
+          "first_alarm_at_least_six_hours_before_onset_proxy": {
+            "type": "integer",
+            "title": "First Alarm At Least Six Hours Before Onset Proxy"
+          },
+          "first_alarm_in_6_to_12_hour_window_before_onset_proxy": {
+            "type": "integer",
+            "title": "First Alarm In 6 To 12 Hour Window Before Onset Proxy"
+          },
+          "negative_patients": {
+            "type": "integer",
+            "title": "Negative Patients"
+          },
+          "negative_patients_with_any_alarm": {
+            "type": "integer",
+            "title": "Negative Patients With Any Alarm"
+          }
+        },
+        "type": "object",
+        "required": [
+          "observed_label_transitions",
+          "left_censored_label_transitions",
+          "first_alarm_at_least_six_hours_before_onset_proxy",
+          "first_alarm_in_6_to_12_hour_window_before_onset_proxy",
+          "negative_patients",
+          "negative_patients_with_any_alarm"
+        ],
+        "title": "EarlyWarningSummary"
+      },
+      "Envelope": {
+        "properties": {
+          "report_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Id"
+          },
+          "report_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Type"
+          },
+          "schema_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Version"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "section": {
+            "type": "string",
+            "title": "Section"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "data": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "report_id",
+          "report_type",
+          "schema_version",
+          "created_at",
+          "section",
+          "available",
+          "disclaimer"
+        ],
+        "title": "Envelope",
+        "description": "Analytics envelope: ``available`` false means the data does not exist (never\nzero-filled); ``reason`` says why."
+      },
+      "ExplainPredictionRequest": {
+        "properties": {
+          "patient_id": {
+            "type": "string",
+            "pattern": "^SYN-\\d{5}$",
+            "title": "Patient Id",
+            "description": "Synthetic identifier SYN-NNNNN."
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "type": "array",
+            "maxItems": 20000,
+            "minItems": 1,
+            "title": "Observations"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id",
+            "description": "Registry model ID; omitted = preferred/default model."
+          },
+          "timestamp": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timestamp",
+            "description": "Explain the prediction at this time (default: last observation)."
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "default": 8
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "patient_id",
+          "observations"
+        ],
+        "title": "ExplainPredictionRequest"
+      },
+      "ExplainTrajectoryRequest": {
+        "properties": {
+          "patient_id": {
+            "type": "string",
+            "pattern": "^SYN-\\d{5}$",
+            "title": "Patient Id",
+            "description": "Synthetic identifier SYN-NNNNN."
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "type": "array",
+            "maxItems": 20000,
+            "minItems": 1,
+            "title": "Observations"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id",
+            "description": "Registry model ID; omitted = preferred/default model."
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Until"
+          },
+          "cooldown_hours": {
+            "type": "number",
+            "maximum": 48.0,
+            "minimum": 0.0,
+            "title": "Cooldown Hours",
+            "default": 6.0
+          },
+          "n_features": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "N Features",
+            "default": 10
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "patient_id",
+          "observations"
+        ],
+        "title": "ExplainTrajectoryRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "disclaimer"
+        ],
+        "title": "Health"
+      },
+      "HeldOutMetrics": {
+        "properties": {
+          "n": {
+            "type": "integer",
+            "title": "N"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          },
+          "average_precision": {
+            "type": "number",
+            "title": "Average Precision"
+          },
+          "auroc": {
+            "type": "number",
+            "title": "Auroc"
+          },
+          "recall": {
+            "type": "number",
+            "title": "Recall"
+          },
+          "specificity": {
+            "type": "number",
+            "title": "Specificity"
+          },
+          "f1": {
+            "type": "number",
+            "title": "F1"
+          },
+          "brier": {
+            "type": "number",
+            "title": "Brier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "n",
+          "threshold",
+          "average_precision",
+          "auroc",
+          "recall",
+          "specificity",
+          "f1",
+          "brier"
+        ],
+        "title": "HeldOutMetrics"
+      },
+      "HistoryPredictRequest": {
+        "properties": {
+          "patient_id": {
+            "type": "string",
+            "pattern": "^SYN-\\d{5}$",
+            "title": "Patient Id",
+            "description": "Synthetic identifier SYN-NNNNN."
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "type": "array",
+            "maxItems": 20000,
+            "minItems": 1,
+            "title": "Observations"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id",
+            "description": "Registry model ID; omitted = preferred/default model."
+          },
+          "output": {
+            "type": "string",
+            "enum": [
+              "all",
+              "last"
+            ],
+            "title": "Output",
+            "description": "'all' = one causal prediction per timestamp; 'last' = latest only.",
+            "default": "all"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "patient_id",
+          "observations"
+        ],
+        "title": "HistoryPredictRequest"
+      },
+      "ImportanceRow": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "mean_ap_decrease": {
+            "type": "number",
+            "title": "Mean Ap Decrease"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "mean_ap_decrease"
+        ],
+        "title": "ImportanceRow"
+      },
+      "Issue": {
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "error",
+              "warning"
+            ],
+            "title": "Severity"
+          },
+          "check": {
+            "type": "string",
+            "title": "Check"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "column": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Column"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "severity",
+          "check",
+          "message"
+        ],
+        "title": "Issue"
+      },
+      "Job": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "running",
+              "completed",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Progress"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "result": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "still_executing": {
+            "type": "boolean",
+            "title": "Still Executing",
+            "description": "True when the job was marked failed/cancelled but its computation has not returned yet; it still occupies a job slot until it does.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "kind",
+          "status",
+          "progress",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "expires_at",
+          "error"
+        ],
+        "title": "Job"
+      },
+      "JobAccepted": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "status_url": {
+            "type": "string",
+            "title": "Status Url"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "status",
+          "status_url",
+          "reason"
+        ],
+        "title": "JobAccepted"
+      },
+      "ModelRef": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "algorithm": {
+            "type": "string",
+            "title": "Algorithm"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "artifact_sha256": {
+            "type": "string",
+            "title": "Artifact Sha256"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          },
+          "calibration": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibration"
+          },
+          "risk_bands": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Bands"
+          },
+          "provenance_status": {
+            "type": "string",
+            "title": "Provenance Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_id",
+          "algorithm",
+          "version",
+          "artifact_sha256",
+          "threshold",
+          "calibration",
+          "risk_bands",
+          "provenance_status"
+        ],
+        "title": "ModelRef"
+      },
+      "Observation": {
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "age": {
+            "type": "number",
+            "title": "Age",
+            "description": "Years (validated range 0-120)."
+          },
+          "heart_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heart Rate"
+          },
+          "oxygen_saturation": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Oxygen Saturation"
+          },
+          "temperature": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature"
+          },
+          "systolic_bp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Systolic Bp"
+          },
+          "diastolic_bp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diastolic Bp"
+          },
+          "respiratory_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Respiratory Rate"
+          },
+          "wbc_count": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wbc Count"
+          },
+          "lactate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lactate"
+          },
+          "mean_arterial_pressure": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Arterial Pressure"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "timestamp",
+          "age",
+          "heart_rate",
+          "oxygen_saturation",
+          "temperature",
+          "systolic_bp",
+          "diastolic_bp",
+          "respiratory_rate",
+          "wbc_count",
+          "lactate",
+          "mean_arterial_pressure"
+        ],
+        "title": "Observation",
+        "description": "One timestamped observation. All signal keys are required; use ``null`` for a\nmeasurement that was not taken. Timezone-aware timestamps are converted to UTC."
+      },
+      "PatientHistory": {
+        "properties": {
+          "patient_id": {
+            "type": "string",
+            "pattern": "^SYN-\\d{5}$",
+            "title": "Patient Id",
+            "description": "Synthetic identifier SYN-NNNNN."
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "type": "array",
+            "maxItems": 20000,
+            "minItems": 1,
+            "title": "Observations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "patient_id",
+          "observations"
+        ],
+        "title": "PatientHistory"
+      },
+      "PatientPrediction": {
+        "properties": {
+          "patient_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Id"
+          },
+          "history": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "History"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/PredictionPoint"
+            },
+            "type": "array",
+            "title": "Predictions"
+          },
+          "validation_warnings": {
+            "items": {
+              "$ref": "#/components/schemas/Issue"
+            },
+            "type": "array",
+            "title": "Validation Warnings"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "patient_id",
+          "history",
+          "predictions",
+          "validation_warnings",
+          "warnings"
+        ],
+        "title": "PatientPrediction"
+      },
+      "PhysioNetSummary": {
+        "properties": {
+          "validation": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationRow"
+            },
+            "type": "array",
+            "title": "Validation"
+          },
+          "clusters": {
+            "items": {
+              "$ref": "#/components/schemas/ClusterRow"
+            },
+            "type": "array",
+            "title": "Clusters"
+          },
+          "anomalies": {
+            "items": {
+              "$ref": "#/components/schemas/AnomalyRow"
+            },
+            "type": "array",
+            "title": "Anomalies"
+          },
+          "pca_explained_variance_ratio": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Pca Explained Variance Ratio"
+          },
+          "explanation_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation Model"
+          },
+          "importance": {
+            "items": {
+              "$ref": "#/components/schemas/ImportanceRow"
+            },
+            "type": "array",
+            "title": "Importance"
+          },
+          "selected_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Model"
+          },
+          "test": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HeldOutMetrics"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "early_warning": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EarlyWarningSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shap": {
+            "items": {
+              "$ref": "#/components/schemas/ShapRow"
+            },
+            "type": "array",
+            "title": "Shap",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "validation",
+          "clusters",
+          "anomalies",
+          "pca_explained_variance_ratio",
+          "explanation_model",
+          "importance"
+        ],
+        "title": "PhysioNetSummary"
+      },
+      "PredictRequest": {
+        "properties": {
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id",
+            "description": "Registry model ID; omitted = preferred/default model."
+          },
+          "patient_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^SYN-\\d{5}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Id"
+          },
+          "observation": {
+            "$ref": "#/components/schemas/Observation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "observation"
+        ],
+        "title": "PredictRequest"
+      },
+      "PredictionPoint": {
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "probability": {
+            "type": "number",
+            "title": "Probability",
+            "description": "Calibrated model probability (0-1)."
+          },
+          "risk_category": {
+            "type": "string",
+            "title": "Risk Category"
+          },
+          "above_threshold": {
+            "type": "boolean",
+            "title": "Above Threshold"
+          }
+        },
+        "type": "object",
+        "required": [
+          "timestamp",
+          "probability",
+          "risk_category",
+          "above_threshold"
+        ],
+        "title": "PredictionPoint"
+      },
+      "PredictionResponse": {
+        "properties": {
+          "model": {
+            "$ref": "#/components/schemas/ModelRef"
+          },
+          "result": {
+            "$ref": "#/components/schemas/PatientPrediction"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "result",
+          "disclaimer"
+        ],
+        "title": "PredictionResponse"
+      },
+      "Preferences": {
+        "properties": {
+          "selected_model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Model Id",
+            "description": "Registry model ID; omitted = preferred/default model."
+          },
+          "default_cohort_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^coh-[0-9a-f]{12}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Cohort Id"
+          },
+          "page_size": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 200.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Size"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Preferences"
+      },
+      "Readiness": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "degraded",
+              "not_ready"
+            ],
+            "title": "Status"
+          },
+          "components": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Components"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "components"
+        ],
+        "title": "Readiness"
+      },
+      "RefreshRequest": {
+        "properties": {},
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RefreshRequest",
+        "description": "Empty JSON object; requiring a JSON body forces a CORS preflight cross-site."
+      },
+      "ShapRow": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "mean_absolute_contribution": {
+            "type": "number",
+            "title": "Mean Absolute Contribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "mean_absolute_contribution"
+        ],
+        "title": "ShapRow"
+      },
+      "SimulationCreate": {
+        "properties": {
+          "cohort_id": {
+            "type": "string",
+            "pattern": "^coh-[0-9a-f]{12}$",
+            "title": "Cohort Id"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id",
+            "description": "Registry model ID; omitted = preferred/default model."
+          },
+          "patient_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 100,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Ids"
+          },
+          "n_patients": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "N Patients"
+          },
+          "step_hours": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Step Hours",
+            "description": "Simulated hours revealed per step.",
+            "default": 1
+          },
+          "speed": {
+            "type": "number",
+            "maximum": 60.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Speed",
+            "description": "Simulated hours per wall-clock second while running.",
+            "default": 1.0
+          },
+          "cooldown_hours": {
+            "type": "number",
+            "maximum": 48.0,
+            "minimum": 0.0,
+            "title": "Cooldown Hours",
+            "default": 6.0
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold",
+            "description": "Alert threshold; default = model threshold."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "cohort_id"
+        ],
+        "title": "SimulationCreate"
+      },
+      "SimulationSpeed": {
+        "properties": {
+          "speed": {
+            "type": "number",
+            "maximum": 60.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Speed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "speed"
+        ],
+        "title": "SimulationSpeed"
+      },
+      "SimulationState": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "cohort_id": {
+            "type": "string",
+            "title": "Cohort Id"
+          },
+          "model": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Model"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "paused",
+              "running",
+              "completed"
+            ],
+            "title": "Status"
+          },
+          "start_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start Time"
+          },
+          "end_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End Time"
+          },
+          "current_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Time",
+            "description": "Latest revealed simulated time (null before the first step)."
+          },
+          "step_hours": {
+            "type": "integer",
+            "title": "Step Hours"
+          },
+          "speed": {
+            "type": "number",
+            "title": "Speed"
+          },
+          "alert_policy": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Alert Policy"
+          },
+          "patients": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Patients"
+          },
+          "alerts": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Alerts"
+          },
+          "progress": {
+            "type": "number",
+            "title": "Progress"
+          },
+          "clock": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Clock",
+            "description": "Read-only: pending_steps of elapsed wall-clock time not yet applied; sync_required is true when POST /simulations/{id}/sync would advance the replay."
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "cohort_id",
+          "model",
+          "status",
+          "start_time",
+          "end_time",
+          "current_time",
+          "step_hours",
+          "speed",
+          "alert_policy",
+          "patients",
+          "alerts",
+          "progress",
+          "notes",
+          "disclaimer"
+        ],
+        "title": "SimulationState"
+      },
+      "SimulationStep": {
+        "properties": {
+          "steps": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Steps",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SimulationStep"
+      },
+      "TextRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 20000,
+            "title": "Text"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id",
+            "description": "Registry model ID; omitted = preferred/default model."
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "default": 8
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "TextRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ValidationRow": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "evaluated",
+              "blocked"
+            ],
+            "title": "Status"
+          },
+          "auprc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Auprc"
+          },
+          "auroc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Auroc"
+          },
+          "f1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F1"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "status"
+        ],
+        "title": "ValidationRow"
+      }
+    }
+  }
+}
