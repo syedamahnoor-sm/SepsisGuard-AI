@@ -1,0 +1,33 @@
+# SepsisGuard AI default experiment configuration.
+# TOML is used so configuration loads with the standard library (tomllib).
+# Paths are relative to the project root.
+
+[project]
+seed = 42
+
+[data]
+# "synthetic" (default, safe) or "physionet2019" (restricted; must be supplied
+# locally under data/restricted/ by an authorised user).
+source = "synthetic"
+synthetic_dir = "data/synthetic"
+restricted_dir = "data/restricted"
+patient_id_column = "patient_id"
+time_column = "ICULOS"
+label_column = "SepsisLabel"
+
+[split]
+# Patient-level split: a patient's rows appear in exactly one partition.
+test_fraction = 0.20
+validation_fraction = 0.15
+stratify_by_patient_label = true
+
+[evaluation]
+primary_metric = "pr_auc"
+metrics = ["pr_auc", "roc_auc", "recall", "precision", "f1", "specificity"]
+# The decision threshold is chosen on validation data only, never on test data.
+threshold_selection = "max_f1_on_validation"
+cv_folds = 5
+
+[tracking]
+runs_dir = "artifacts/runs"
+models_dir = "artifacts/models"
