@@ -1,0 +1,401 @@
+@import "tailwindcss" source(none);
+@source "../";
+
+/* Theme switch: <html data-theme="dark"> (set by theme-init.js and the ThemeProvider). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------------------------
+ * SepsisGuard AI design system (Phase 8.1).
+ * Fonts are self-hosted from @fontsource-variable (SIL OFL 1.1), latin subset only:
+ * no CDN or runtime font request. Manrope = display, Inter = body and UI.
+ * ------------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Manrope Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Semantic tokens. Components use these (bg-surface, text-ink-2, ...), never raw hex. */
+@theme inline {
+  /* Typography */
+  --font-display: "Manrope Variable", "Manrope", "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+  --text-display-xl: clamp(2.6rem, 1.6rem + 2.6vw, 4.25rem);
+  --text-display-xl--line-height: 1.03;
+  --text-display-xl--letter-spacing: -0.04em;
+  --text-display-lg: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  --text-display-lg--line-height: 1.08;
+  --text-display-lg--letter-spacing: -0.028em;
+  --text-display-md: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+  --text-display-md--line-height: 1.15;
+  --text-display-md--letter-spacing: -0.02em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.14em;
+
+  /* Shape and depth */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --shadow-xs: 0 1px 2px rgb(16 42 67 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(16 42 67 / 0.06), 0 2px 6px rgb(16 42 67 / 0.04);
+  --shadow-md: 0 2px 4px rgb(16 42 67 / 0.05), 0 12px 28px -8px rgb(16 42 67 / 0.14);
+  --shadow-lg: 0 4px 8px rgb(16 42 67 / 0.05), 0 32px 64px -24px rgb(16 42 67 / 0.28);
+
+  /* Spacing rhythm for page sections (component spacing uses Tailwind's 4px scale). */
+  --spacing-section: clamp(3.5rem, 2.25rem + 4.2vw, 6.5rem);
+  --spacing-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+
+  /* Breakpoints (Tailwind defaults, named here so the system documents them). */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  /* Colour roles */
+  --color-canvas: var(--sg-canvas);
+  --color-surface: var(--sg-surface);
+  --color-surface-2: var(--sg-surface-2);
+  --color-surface-raised: var(--sg-surface-raised);
+  --color-line: var(--sg-line);
+  --color-line-strong: var(--sg-line-strong);
+  --color-control: var(--sg-control);
+  --color-ink: var(--sg-ink);
+  --color-ink-2: var(--sg-ink-2);
+  --color-ink-3: var(--sg-ink-3);
+  --color-accent: var(--sg-accent);
+  --color-accent-strong: var(--sg-accent-strong);
+  --color-accent-soft: var(--sg-accent-soft);
+  --color-on-accent: var(--sg-on-accent);
+  --color-brand: var(--sg-brand);
+  --color-brand-hover: var(--sg-brand-hover);
+  --color-on-brand: var(--sg-on-brand);
+  --color-mint: var(--sg-mint);
+  --color-navy: var(--sg-navy);
+  --color-navy-2: var(--sg-navy-2);
+  --color-navy-ink: var(--sg-navy-ink);
+  --color-navy-ink-2: var(--sg-navy-ink-2);
+  --color-nav: var(--sg-nav);
+  --color-nav-2: var(--sg-nav-2);
+  --color-nav-ink: var(--sg-nav-ink);
+  --color-nav-ink-2: var(--sg-nav-ink-2);
+  --color-focus: var(--sg-focus);
+  --color-hover: var(--sg-hover);
+  --color-pressed: var(--sg-pressed);
+
+  /* Risk / alert states: always paired with an icon and a text label. */
+  --color-risk-low: var(--sg-risk-low);
+  --color-risk-low-soft: var(--sg-risk-low-soft);
+  --color-risk-moderate: var(--sg-risk-moderate);
+  --color-risk-moderate-soft: var(--sg-risk-moderate-soft);
+  --color-risk-high: var(--sg-risk-high);
+  --color-risk-high-soft: var(--sg-risk-high-soft);
+  --color-ok: var(--sg-ok);
+  --color-ok-soft: var(--sg-ok-soft);
+  --color-info: var(--sg-info);
+  --color-info-soft: var(--sg-info-soft);
+}
+
+:root {
+  color-scheme: light;
+  /* Brand primitives */
+  --sg-navy: #102a43;
+  --sg-navy-2: #17385a;
+  --sg-navy-ink: #f3f7fb;
+  --sg-navy-ink-2: #a9bcd0;
+  --sg-brand: #087f8c; /* clinical teal: fills and buttons (white text 4.75:1) */
+  --sg-brand-hover: #066f7a;
+  --sg-on-brand: #ffffff;
+  --sg-mint: #55e6c1; /* accent on navy only; never text on light surfaces */
+
+  /* Surfaces */
+  --sg-canvas: #f5f7fa;
+  --sg-surface: #ffffff;
+  --sg-surface-2: #eef2f6;
+  --sg-surface-raised: #ffffff;
+  --sg-line: #e1e7ef;
+  --sg-line-strong: #c9d3df;
+  /* Boundary of form controls: >= 3:1 on surface and canvas (WCAG 1.4.11 non-text contrast). */
+  --sg-control: #7f91a6;
+
+  /* Text */
+  --sg-ink: #102a43;
+  --sg-ink-2: #3e5670;
+  --sg-ink-3: #5a6b80;
+
+  /* Interactive accent: text-safe teal (>= 4.9:1 on every light surface). */
+  --sg-accent: #07737e;
+  --sg-accent-strong: #065f68;
+  --sg-accent-soft: #e3f4f4;
+  --sg-on-accent: #ffffff;
+  --sg-focus: #087f8c;
+  --sg-hover: rgb(16 42 67 / 0.05);
+  --sg-pressed: rgb(16 42 67 / 0.09);
+
+  /* App navigation */
+  --sg-nav: #102a43;
+  --sg-nav-2: #17385a;
+  --sg-nav-ink: #f3f7fb;
+  --sg-nav-ink-2: #a9bcd0;
+
+  --sg-risk-low: #3f5168;
+  --sg-risk-low-soft: #eef2f7;
+  --sg-risk-moderate: #8a5a00;
+  --sg-risk-moderate-soft: #fff4dc;
+  --sg-risk-high: #b42323;
+  --sg-risk-high-soft: #fdecec;
+  --sg-ok: #0f6e1f;
+  --sg-ok-soft: #e7f5e9;
+  --sg-info: #1b5fb3;
+  --sg-info-soft: #e8f1fc;
+
+  /* Chart tokens (dataviz reference palette; categorical order is fixed). */
+  --viz-surface: #ffffff;
+  --viz-grid: #e7ebf0;
+  --viz-axis: #c2cbd6;
+  --viz-ink: #102a43;
+  --viz-ink-2: #5a6b80;
+  --viz-series-1: #257de0;
+  --viz-series-2: #f47230;
+  --viz-series-3: #00b894;
+  --viz-series-4: #f2a600;
+  --viz-series-5: #ee7fac;
+  --viz-series-6: #008a17;
+  --viz-series-7: #6a4ce2;
+  --viz-series-8: #ec4647;
+  --viz-pos: #dc3c3d; /* raises the model score (diverging warm pole) */
+  --viz-neg: #257de0; /* lowers the model score (diverging cool pole) */
+  --viz-mid: #efefef;
+  --viz-threshold: #5a6b80;
+  --viz-alert: #dc3c3d;
+  --viz-now: #087f8c;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Dark mode is its own palette: deep navy surfaces lifted in steps, mint-teal accent. */
+  --sg-navy: #132e4a; /* lifted so navy anchors stay distinct from the dark canvas */
+  --sg-navy-2: #1b3a5c;
+  --sg-navy-ink: #eef4fa;
+  --sg-navy-ink-2: #a3b6ca;
+  --sg-brand: #3dd9c1;
+  --sg-brand-hover: #6be4d1;
+  --sg-on-brand: #062b2e;
+  --sg-mint: #55e6c1;
+
+  --sg-canvas: #0b1622;
+  --sg-surface: #112232;
+  --sg-surface-2: #16293c;
+  --sg-surface-raised: #152a3e;
+  --sg-line: #213850;
+  --sg-line-strong: #2f4b68;
+  --sg-control: #5d7898; /* >= 3.2:1 on every dark surface */
+
+  --sg-ink: #e7eef6;
+  --sg-ink-2: #b3c2d3;
+  --sg-ink-3: #8c9db2;
+
+  --sg-accent: #3dd9c1;
+  --sg-accent-strong: #6be4d1;
+  --sg-accent-soft: #0f3336;
+  --sg-on-accent: #062b2e;
+  --sg-focus: #55e6c1;
+  --sg-hover: rgb(231 238 246 / 0.06);
+  --sg-pressed: rgb(231 238 246 / 0.1);
+
+  --sg-nav: #081420;
+  --sg-nav-2: #12263a;
+  --sg-nav-ink: #eef4fa;
+  --sg-nav-ink-2: #98abc0;
+
+  --sg-risk-low: #b5c3d6;
+  --sg-risk-low-soft: #1b2b3e;
+  --sg-risk-moderate: #fbbf3a;
+  --sg-risk-moderate-soft: #33270b;
+  --sg-risk-high: #ff8a8a;
+  --sg-risk-high-soft: #3a1518;
+  --sg-ok: #53c556;
+  --sg-ok-soft: #12301a;
+  --sg-info: #79b4f7;
+  --sg-info-soft: #13284a;
+
+  --viz-surface: #112232;
+  --viz-grid: #213850;
+  --viz-axis: #3a5570;
+  --viz-ink: #eef2f7;
+  --viz-ink-2: #9fb0c4;
+  --viz-series-1: #338ced;
+  --viz-series-2: #e76624;
+  --viz-series-3: #00a888;
+  --viz-series-4: #d28e05;
+  --viz-series-5: #e24d8b;
+  --viz-series-6: #0aac23;
+  --viz-series-7: #9887ef;
+  --viz-series-8: #eb6263;
+  --viz-pos: #eb6263;
+  --viz-neg: #338ced;
+  --viz-mid: #383838;
+  --viz-threshold: #9fb0c4;
+  --viz-alert: #eb6263;
+  --viz-now: #3dd9c1;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--sg-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--sg-brand) 22%, transparent);
+  }
+}
+
+@layer components {
+  /* Diagonal hatch for "not yet scored / not revealed" (never a risk colour). */
+  .sg-hatch-dark {
+    background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.28) 0 1.5px, transparent 1.5px 4px);
+  }
+  .sg-hatch {
+    background-image: repeating-linear-gradient(135deg, var(--sg-line-strong) 0 2px, transparent 2px 5px);
+  }
+  /* Small uppercase label above section titles. */
+  .sg-eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    line-height: var(--text-eyebrow--line-height);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--sg-accent);
+  }
+  .sg-container {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 78rem;
+    padding-inline: var(--spacing-gutter);
+  }
+  /* Wide displays: use more of the width instead of a narrow centred column. */
+  @media (min-width: 1700px) {
+    .sg-container {
+      max-width: 88rem;
+    }
+  }
+}
+
+/* Motion: only when the user has not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .sg-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sg-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+  }
+  .sg-pulse {
+    animation: sg-pulse 2.8s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .sg-rise {
+    animation: sg-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .sg-ease {
+    transition:
+      width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+      x 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+      stroke-dashoffset 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.3s ease;
+  }
+}
+@keyframes sg-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sg-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+@keyframes sg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Respect reduced-motion preferences everywhere (also disables chart animations via JS). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Recharts: themed text and keyboard focus. */
+.recharts-text,
+.recharts-cartesian-axis-tick-value {
+  fill: var(--viz-ink-2);
+  font-size: 11px;
+}
+.recharts-legend-item-text {
+  color: var(--viz-ink) !important;
+}
+.recharts-surface:focus {
+  outline: none;
+}
+.recharts-wrapper:focus-visible {
+  outline: 2px solid var(--sg-focus);
+}
