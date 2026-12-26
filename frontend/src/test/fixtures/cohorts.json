@@ -1,0 +1,82 @@
+{
+ "total": 2,
+ "limit": 50,
+ "offset": 0,
+ "items": [
+  {
+   "cohort_id": "coh-00b6ca7296c6",
+   "name": "demo training cohort",
+   "fingerprint": "934d0cf0c4a89fdd8ed126b27a31126ead6d94277812cb676f893a15fd5ab7ad",
+   "n_patients": 160,
+   "n_observations": 5740,
+   "created_at": "2026-12-22T18:30:35+00:00",
+   "generator": {
+    "n_patients": 160,
+    "hours": 48,
+    "seed": 42,
+    "missing_rate": 0.05,
+    "abnormal_rate": 0.01,
+    "deterioration_fraction": 0.3,
+    "prediction_horizon_hours": 6,
+    "ramp_hours": 12,
+    "start_time": "2025-01-01 00:00:00",
+    "age_range": [
+     18,
+     90
+    ],
+    "vital_interval_hours": 1,
+    "lab_interval_hours": 6,
+    "lab_extra_draw_prob": 0.03,
+    "min_hours": 24,
+    "pre_onset_signal": 0.15,
+    "pre_onset_hours": 12,
+    "effect_variability": 0.35,
+    "baseline_sd_scale": 1.2,
+    "confounder_fraction": 0.25,
+    "state_dependent_lab_prob": 0.25,
+    "min_onset_hour": 12
+   },
+   "training_overlap": [
+    "knn-demo",
+    "lr-demo",
+    "rf-demo",
+    "xgb-demo"
+   ]
+  },
+  {
+   "cohort_id": "coh-dfb751a7a7a2",
+   "name": "demo monitoring cohort (unseen patients)",
+   "fingerprint": "6275e08af4b430d5b8d8386fde59e00012bc4d530550014e9a529b2d77db26df",
+   "n_patients": 40,
+   "n_observations": 1444,
+   "created_at": "2026-12-22T18:30:35+00:00",
+   "generator": {
+    "n_patients": 40,
+    "hours": 48,
+    "seed": 2026,
+    "missing_rate": 0.05,
+    "abnormal_rate": 0.01,
+    "deterioration_fraction": 0.3,
+    "prediction_horizon_hours": 6,
+    "ramp_hours": 12,
+    "start_time": "2025-01-01 00:00:00",
+    "age_range": [
+     18,
+     90
+    ],
+    "vital_interval_hours": 1,
+    "lab_interval_hours": 6,
+    "lab_extra_draw_prob": 0.03,
+    "min_hours": 24,
+    "pre_onset_signal": 0.15,
+    "pre_onset_hours": 12,
+    "effect_variability": 0.35,
+    "baseline_sd_scale": 1.2,
+    "confounder_fraction": 0.25,
+    "state_dependent_lab_prob": 0.25,
+    "min_onset_hour": 12
+   },
+   "training_overlap": []
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "error": {
+  "code": "invalid_input",
+  "message": "request failed validation",
+  "details": [
+   {
+    "loc": [
+     "body",
+     "observation",
+     "heart_rate"
+    ],
+    "msg": "Field required",
+    "type": "missing"
+   },
+   {
+    "loc": [
+     "body",
+     "observation",
+     "oxygen_saturation"
+    ],
+    "msg": "Field required",
+    "type": "missing"
+   },
+   {
+    "loc": [
+     "body",
+     "observation",
+     "temperature"
+    ],
+    "msg": "Field required",
+    "type": "missing"
+   },
+   {
+    "loc": [
+     "body",
+     "observation",
+     "systolic_bp"
+    ],
+    "msg": "Field required",
+    "type": "missing"
+   },
+   {
+    "loc": [
+     "body",
+     "observation",
+     "diastolic_bp"
+    ],
+    "msg": "Field required",
+    "type": "missing"
+   },
+   {
+    "loc": [
+     "body",
+     "observation",
+     "respiratory_rate"
+    ],
+    "msg": "Field required",
+    "type": "missing"
+   },
+   {
+    "loc": [
+     "body",
+     "observation",
+     "wbc_count"
+    ],
+    "msg": "Field required",
+    "type": "missing"
+   },
+   {
+    "loc": [
+     "body",
+     "observation",
+     "lactate"
+    ],
+    "msg": "Field required",
+    "type": "missing"
+   },
+   {
+    "loc": [
+     "body",
+     "observation",
+     "mean_arterial_pressure"
+    ],
+    "msg": "Field required",
+    "type": "missing"
+   }
+  ],
+  "request_id": "735dacb1da2647828ee3dc2f8637f072"
+ }
+}

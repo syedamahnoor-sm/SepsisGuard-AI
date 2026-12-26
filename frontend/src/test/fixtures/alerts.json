@@ -1,0 +1,39 @@
+{
+ "total": 20,
+ "limit": 2,
+ "offset": 0,
+ "items": [
+  {
+   "alert_id": 20,
+   "session_id": "sim-f8fb779772642833",
+   "patient_id": "SYN-00001",
+   "model_id": "xgb-demo",
+   "model_version": "49139a965a40",
+   "observation_time": "2025-01-02T00:00:00",
+   "probability": 0.2109902509316047,
+   "threshold": 0.17669450374440254,
+   "risk_category": "high",
+   "created_at": "2026-12-22T19:01:23+00:00",
+   "acknowledged_at": "2026-12-22T19:01:24+00:00",
+   "acknowledged_note": "reviewed in smoke test",
+   "kind": "model_risk_alert",
+   "note": "Model risk alert from synthetic data; not a diagnosis and not a treatment recommendation."
+  },
+  {
+   "alert_id": 13,
+   "session_id": "sim-65b98c74c0f6ad75",
+   "patient_id": "SYN-00001",
+   "model_id": "xgb-demo",
+   "model_version": "49139a965a40",
+   "observation_time": "2025-01-02T00:00:00",
+   "probability": 0.2109902509316047,
+   "threshold": 0.17669450374440254,
+   "risk_category": "high",
+   "created_at": "2026-12-22T18:33:13+00:00",
+   "acknowledged_at": "2026-12-22T18:33:13+00:00",
+   "acknowledged_note": "reviewed",
+   "kind": "model_risk_alert",
+   "note": "Model risk alert from synthetic data; not a diagnosis and not a treatment recommendation."
+  }
+ ]
+}

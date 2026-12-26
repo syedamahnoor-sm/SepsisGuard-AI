@@ -1,0 +1,31 @@
+{
+ "mentions": [
+  {
+   "concept": "cardiovascular",
+   "status": "negated",
+   "text": "chest pain",
+   "start": 7,
+   "end": 17
+  },
+  {
+   "concept": "fever",
+   "status": "negated",
+   "text": "fever",
+   "start": 22,
+   "end": 27
+  },
+  {
+   "concept": "infection_concern",
+   "status": "historical",
+   "text": "pneumonia",
+   "start": 40,
+   "end": 49
+  }
+ ],
+ "n_mentions": 3,
+ "method": "rule-based lexicon with negation/history cues (Phase 5)",
+ "warnings": [
+  "Text models were trained on template-generated synthetic notes. Accuracy on these templates says little about real clinical writing; unfamiliar phrasing, spelling or abbreviations can be misclassified."
+ ],
+ "note": "Concept mentions are text annotations, not diagnoses."
+}

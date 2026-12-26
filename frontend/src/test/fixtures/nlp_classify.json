@@ -1,0 +1,20 @@
+{
+ "model_id": "nlp-demo",
+ "predicted_category": "infection_concern",
+ "scores": {
+  "infection_concern": 1.4096596594001054,
+  "non_infectious_concern": -1.3317918490663612,
+  "routine": -1.2840541432656625
+ },
+ "score_kind": "decision_score (not a probability)",
+ "classes": [
+  "infection_concern",
+  "non_infectious_concern",
+  "routine"
+ ],
+ "n_terms_in_vocabulary": 7,
+ "warnings": [
+  "Text models were trained on template-generated synthetic notes. Accuracy on these templates says little about real clinical writing; unfamiliar phrasing, spelling or abbreviations can be misclassified."
+ ],
+ "note": "Note categories are synthetic labels, not diagnoses."
+}

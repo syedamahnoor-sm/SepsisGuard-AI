@@ -1,0 +1,165 @@
+{
+ "session_id": "sim-f8fb779772642833",
+ "patient_id": "SYN-00001",
+ "current_time": "2025-01-02T00:00:00",
+ "threshold": 0.17669450374440254,
+ "points": [
+  {
+   "timestamp": "2025-01-01T00:00:00",
+   "probability": 0.00981400456845877,
+   "risk_category": "low",
+   "above_threshold": false
+  },
+  {
+   "timestamp": "2025-01-01T01:00:00",
+   "probability": 0.06018145760602235,
+   "risk_category": "low",
+   "above_threshold": false
+  },
+  {
+   "timestamp": "2025-01-01T02:00:00",
+   "probability": 0.05106737746985107,
+   "risk_category": "low",
+   "above_threshold": false
+  },
+  {
+   "timestamp": "2025-01-01T03:00:00",
+   "probability": 0.04265719823271111,
+   "risk_category": "low",
+   "above_threshold": false
+  },
+  {
+   "timestamp": "2025-01-01T04:00:00",
+   "probability": 0.04562388751489665,
+   "risk_category": "low",
+   "above_threshold": false
+  },
+  {
+   "timestamp": "2025-01-01T05:00:00",
+   "probability": 0.08754813879010893,
+   "risk_category": "low",
+   "above_threshold": false
+  },
+  {
+   "timestamp": "2025-01-01T06:00:00",
+   "probability": 0.19724445621479436,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T07:00:00",
+   "probability": 0.3795543358504788,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T08:00:00",
+   "probability": 0.3620619941554718,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T09:00:00",
+   "probability": 0.32300087449136006,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T10:00:00",
+   "probability": 0.3850843269796366,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T11:00:00",
+   "probability": 0.36854864302487145,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T12:00:00",
+   "probability": 0.4453942603361806,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T13:00:00",
+   "probability": 0.44397273402231147,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T14:00:00",
+   "probability": 0.2957127934026092,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T15:00:00",
+   "probability": 0.29382600053454333,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T16:00:00",
+   "probability": 0.40025297412330213,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T17:00:00",
+   "probability": 0.42732654489331107,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T18:00:00",
+   "probability": 0.42266460735038835,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T19:00:00",
+   "probability": 0.27230382937167497,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T20:00:00",
+   "probability": 0.20156652922611268,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T21:00:00",
+   "probability": 0.20031313552287774,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-01T22:00:00",
+   "probability": 0.1555188255953958,
+   "risk_category": "moderate",
+   "above_threshold": false
+  },
+  {
+   "timestamp": "2025-01-01T23:00:00",
+   "probability": 0.1937649553284172,
+   "risk_category": "high",
+   "above_threshold": true
+  },
+  {
+   "timestamp": "2025-01-02T00:00:00",
+   "probability": 0.2109902509316047,
+   "risk_category": "high",
+   "above_threshold": true
+  }
+ ],
+ "alert_times": [
+  "2025-01-01T06:00:00",
+  "2025-01-01T12:00:00",
+  "2025-01-01T18:00:00",
+  "2025-01-02T00:00:00"
+ ],
+ "disclaimer": "Educational prototype trained on synthetic data only. Probabilities are model outputs, not diagnoses, and must not inform clinical decisions."
+}

@@ -1,0 +1,191 @@
+{
+ "session_id": "sim-f8fb779772642833",
+ "cohort_id": "coh-dfb751a7a7a2",
+ "model": {
+  "model_id": "xgb-demo",
+  "algorithm": "xgboost",
+  "version": "49139a965a40",
+  "artifact_sha256": "49139a965a40b5281156621a9433ccb6a2de1314223926480fba59b46d96fa43",
+  "threshold": 0.17669450374440254,
+  "calibration": {
+   "method": "sigmoid",
+   "a": 0.45914792949774474,
+   "b": -0.5523075358860272
+  },
+  "risk_bands": [
+   {
+    "category": "low",
+    "upper": 0.08834725187220127
+   },
+   {
+    "category": "moderate",
+    "upper": 0.17669450374440254
+   },
+   {
+    "category": "high",
+    "upper": null
+   }
+  ],
+  "provenance_status": "verified"
+ },
+ "status": "paused",
+ "start_time": "2025-01-01T00:00:00",
+ "end_time": "2025-01-02T22:00:00",
+ "current_time": "2025-01-02T00:00:00",
+ "step_hours": 1,
+ "speed": 1.0,
+ "alert_policy": {
+  "threshold": 0.17669450374440254,
+  "cooldown_hours": 6.0
+ },
+ "patients": [
+  {
+   "patient_id": "SYN-00001",
+   "status": "active",
+   "n_revealed_observations": 25,
+   "latest_observation": {
+    "timestamp": "2025-01-02T00:00:00",
+    "age": 80.0,
+    "heart_rate": 84.0,
+    "oxygen_saturation": 99.0,
+    "temperature": 36.3,
+    "systolic_bp": 138.0,
+    "diastolic_bp": 79.0,
+    "respiratory_rate": 20.0,
+    "wbc_count": null,
+    "lactate": null,
+    "mean_arterial_pressure": 99.0
+   },
+   "latest_prediction": {
+    "timestamp": "2025-01-02T00:00:00",
+    "probability": 0.2109902509316047,
+    "risk_category": "high",
+    "above_threshold": true
+   },
+   "n_alerts": 4,
+   "n_unacknowledged_alerts": 4,
+   "last_alert_time": "2025-01-02T00:00:00"
+  },
+  {
+   "patient_id": "SYN-00002",
+   "status": "record_ended",
+   "n_revealed_observations": 24,
+   "latest_observation": {
+    "timestamp": "2025-01-01T23:00:00",
+    "age": 31.0,
+    "heart_rate": 67.0,
+    "oxygen_saturation": 98.0,
+    "temperature": 36.5,
+    "systolic_bp": 92.0,
+    "diastolic_bp": 82.0,
+    "respiratory_rate": 17.0,
+    "wbc_count": null,
+    "lactate": null,
+    "mean_arterial_pressure": 85.0
+   },
+   "latest_prediction": {
+    "timestamp": "2025-01-01T23:00:00",
+    "probability": 0.035960111043543644,
+    "risk_category": "low",
+    "above_threshold": false
+   },
+   "n_alerts": 0,
+   "n_unacknowledged_alerts": 0,
+   "last_alert_time": null
+  },
+  {
+   "patient_id": "SYN-00003",
+   "status": "active",
+   "n_revealed_observations": 25,
+   "latest_observation": {
+    "timestamp": "2025-01-02T00:00:00",
+    "age": 19.0,
+    "heart_rate": 70.0,
+    "oxygen_saturation": 97.0,
+    "temperature": 35.8,
+    "systolic_bp": 140.0,
+    "diastolic_bp": 75.0,
+    "respiratory_rate": 18.0,
+    "wbc_count": null,
+    "lactate": null,
+    "mean_arterial_pressure": 97.0
+   },
+   "latest_prediction": {
+    "timestamp": "2025-01-02T00:00:00",
+    "probability": 0.024369810216738105,
+    "risk_category": "low",
+    "above_threshold": false
+   },
+   "n_alerts": 0,
+   "n_unacknowledged_alerts": 0,
+   "last_alert_time": null
+  },
+  {
+   "patient_id": "SYN-00004",
+   "status": "active",
+   "n_revealed_observations": 25,
+   "latest_observation": {
+    "timestamp": "2025-01-02T00:00:00",
+    "age": 64.0,
+    "heart_rate": 137.0,
+    "oxygen_saturation": 89.0,
+    "temperature": 39.4,
+    "systolic_bp": 82.0,
+    "diastolic_bp": 52.0,
+    "respiratory_rate": 31.0,
+    "wbc_count": null,
+    "lactate": null,
+    "mean_arterial_pressure": 62.0
+   },
+   "latest_prediction": {
+    "timestamp": "2025-01-02T00:00:00",
+    "probability": 0.9646957632915862,
+    "risk_category": "high",
+    "above_threshold": true
+   },
+   "n_alerts": 3,
+   "n_unacknowledged_alerts": 3,
+   "last_alert_time": "2025-01-01T20:00:00"
+  },
+  {
+   "patient_id": "SYN-00005",
+   "status": "active",
+   "n_revealed_observations": 25,
+   "latest_observation": {
+    "timestamp": "2025-01-02T00:00:00",
+    "age": 44.0,
+    "heart_rate": 67.0,
+    "oxygen_saturation": 99.0,
+    "temperature": 36.4,
+    "systolic_bp": 114.0,
+    "diastolic_bp": 77.0,
+    "respiratory_rate": 14.0,
+    "wbc_count": null,
+    "lactate": null,
+    "mean_arterial_pressure": 89.0
+   },
+   "latest_prediction": {
+    "timestamp": "2025-01-02T00:00:00",
+    "probability": 0.060973436446408014,
+    "risk_category": "low",
+    "above_threshold": false
+   },
+   "n_alerts": 0,
+   "n_unacknowledged_alerts": 0,
+   "last_alert_time": null
+  }
+ ],
+ "alerts": {
+  "total": 7,
+  "unacknowledged": 7,
+  "by_risk_category": {
+   "high": 7
+  }
+ },
+ "progress": 0.5217,
+ "notes": [
+  "Only observations at or before current_time are used or returned.",
+  "Alerts are model risk alerts from synthetic data: not diagnoses, no notifications are sent and no treatment is suggested."
+ ],
+ "disclaimer": "Educational prototype trained on synthetic data only. Probabilities are model outputs, not diagnoses, and must not inform clinical decisions."
+}

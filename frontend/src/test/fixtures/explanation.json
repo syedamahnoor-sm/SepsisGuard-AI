@@ -1,0 +1,342 @@
+{
+ "schema_version": "6.0",
+ "type": "prediction_explanation",
+ "patient_id": "SYN-00001",
+ "timestamp": "2025-01-01T05:00:00",
+ "prediction": {
+  "calibrated_probability": 0.0875481394106125,
+  "uncalibrated_probability": 0.019799599752331143,
+  "model_score": -3.902095317840576,
+  "model_score_space": "log_odds",
+  "threshold": 0.17669450374440254,
+  "alert": false,
+  "risk_category": "low"
+ },
+ "explanation": {
+  "method": "tree_interventional",
+  "algorithm": "xgboost",
+  "explained_output": "log_odds",
+  "base_value": -2.7251610463230054,
+  "contributions_sum": -1.1769336859814938,
+  "model_output": -3.902095317840576,
+  "additivity_error": 5.855360769579931e-07,
+  "calibrated_output": {
+   "exact": true,
+   "space": "calibrated_log_odds",
+   "reason": "Platt scaling is linear in the uncalibrated log-odds",
+   "scale": 0.45914792949774474,
+   "base_value": -1.8035595878531427,
+   "note": "calibrated log-odds = base_value + scale * (sum of contributions)"
+  }
+ },
+ "top_contributions": [
+  {
+   "feature": "mean_arterial_pressure_count",
+   "group": "missingness_frequency",
+   "value": 6.0,
+   "is_missing": false,
+   "contribution": -0.8301506310456898,
+   "direction": "decreases",
+   "description": "mean_arterial_pressure_count = 6 lowered the model log-odds by 0.830 relative to the training-background average."
+  },
+  {
+   "feature": "wbc_count_std_12h",
+   "group": "temporal_trends",
+   "value": null,
+   "is_missing": true,
+   "contribution": -0.6662578488193686,
+   "direction": "decreases",
+   "description": "wbc_count_std_12h = missing lowered the model log-odds by 0.666 relative to the training-background average."
+  },
+  {
+   "feature": "oxygen_saturation_std_12h",
+   "group": "temporal_trends",
+   "value": 1.1690451944500146,
+   "is_missing": false,
+   "contribution": 0.41281138988386373,
+   "direction": "increases",
+   "description": "oxygen_saturation_std_12h = 1.17 raised the model log-odds by 0.413 relative to the training-background average."
+  },
+  {
+   "feature": "systolic_bp_mean_12h",
+   "group": "cardiovascular",
+   "value": 130.83333333333334,
+   "is_missing": false,
+   "contribution": -0.3913101951318094,
+   "direction": "decreases",
+   "description": "systolic_bp_mean_12h = 131 lowered the model log-odds by 0.391 relative to the training-background average."
+  },
+  {
+   "feature": "systolic_bp_count",
+   "group": "missingness_frequency",
+   "value": 6.0,
+   "is_missing": false,
+   "contribution": -0.35702113058127,
+   "direction": "decreases",
+   "description": "systolic_bp_count = 6 lowered the model log-odds by 0.357 relative to the training-background average."
+  },
+  {
+   "feature": "age",
+   "group": "static",
+   "value": 80.0,
+   "is_missing": false,
+   "contribution": 0.3248730767914094,
+   "direction": "increases",
+   "description": "age = 80 raised the model log-odds by 0.325 relative to the training-background average."
+  },
+  {
+   "feature": "lactate_mean_12h",
+   "group": "laboratory",
+   "value": 1.3,
+   "is_missing": false,
+   "contribution": 0.3108090976625681,
+   "direction": "increases",
+   "description": "lactate_mean_12h = 1.3 raised the model log-odds by 0.311 relative to the training-background average."
+  },
+  {
+   "feature": "respiratory_rate_trend_6h",
+   "group": "temporal_trends",
+   "value": -0.4,
+   "is_missing": false,
+   "contribution": -0.23525308283919003,
+   "direction": "decreases",
+   "description": "respiratory_rate_trend_6h = -0.4 lowered the model log-odds by 0.235 relative to the training-background average."
+  }
+ ],
+ "positive_contributions": [
+  {
+   "feature": "oxygen_saturation_std_12h",
+   "group": "temporal_trends",
+   "value": 1.1690451944500146,
+   "is_missing": false,
+   "contribution": 0.41281138988386373,
+   "direction": "increases",
+   "description": "oxygen_saturation_std_12h = 1.17 raised the model log-odds by 0.413 relative to the training-background average."
+  },
+  {
+   "feature": "age",
+   "group": "static",
+   "value": 80.0,
+   "is_missing": false,
+   "contribution": 0.3248730767914094,
+   "direction": "increases",
+   "description": "age = 80 raised the model log-odds by 0.325 relative to the training-background average."
+  },
+  {
+   "feature": "lactate_mean_12h",
+   "group": "laboratory",
+   "value": 1.3,
+   "is_missing": false,
+   "contribution": 0.3108090976625681,
+   "direction": "increases",
+   "description": "lactate_mean_12h = 1.3 raised the model log-odds by 0.311 relative to the training-background average."
+  },
+  {
+   "feature": "wbc_count_last",
+   "group": "laboratory",
+   "value": 11.1,
+   "is_missing": false,
+   "contribution": 0.23324746408907232,
+   "direction": "increases",
+   "description": "wbc_count_last = 11.1 raised the model log-odds by 0.233 relative to the training-background average."
+  },
+  {
+   "feature": "mean_arterial_pressure_min_12h",
+   "group": "cardiovascular",
+   "value": 95.0,
+   "is_missing": false,
+   "contribution": 0.2268283947184682,
+   "direction": "increases",
+   "description": "mean_arterial_pressure_min_12h = 95 raised the model log-odds by 0.227 relative to the training-background average."
+  },
+  {
+   "feature": "diastolic_bp_mean_12h",
+   "group": "cardiovascular",
+   "value": 81.0,
+   "is_missing": false,
+   "contribution": 0.22269086978340055,
+   "direction": "increases",
+   "description": "diastolic_bp_mean_12h = 81 raised the model log-odds by 0.223 relative to the training-background average."
+  },
+  {
+   "feature": "wbc_count_min_6h",
+   "group": "laboratory",
+   "value": 11.1,
+   "is_missing": false,
+   "contribution": 0.1808945625537308,
+   "direction": "increases",
+   "description": "wbc_count_min_6h = 11.1 raised the model log-odds by 0.181 relative to the training-background average."
+  },
+  {
+   "feature": "lactate_last",
+   "group": "laboratory",
+   "value": 1.3,
+   "is_missing": false,
+   "contribution": 0.1584467708703596,
+   "direction": "increases",
+   "description": "lactate_last = 1.3 raised the model log-odds by 0.158 relative to the training-background average."
+  }
+ ],
+ "negative_contributions": [
+  {
+   "feature": "mean_arterial_pressure_count",
+   "group": "missingness_frequency",
+   "value": 6.0,
+   "is_missing": false,
+   "contribution": -0.8301506310456898,
+   "direction": "decreases",
+   "description": "mean_arterial_pressure_count = 6 lowered the model log-odds by 0.830 relative to the training-background average."
+  },
+  {
+   "feature": "wbc_count_std_12h",
+   "group": "temporal_trends",
+   "value": null,
+   "is_missing": true,
+   "contribution": -0.6662578488193686,
+   "direction": "decreases",
+   "description": "wbc_count_std_12h = missing lowered the model log-odds by 0.666 relative to the training-background average."
+  },
+  {
+   "feature": "systolic_bp_mean_12h",
+   "group": "cardiovascular",
+   "value": 130.83333333333334,
+   "is_missing": false,
+   "contribution": -0.3913101951318094,
+   "direction": "decreases",
+   "description": "systolic_bp_mean_12h = 131 lowered the model log-odds by 0.391 relative to the training-background average."
+  },
+  {
+   "feature": "systolic_bp_count",
+   "group": "missingness_frequency",
+   "value": 6.0,
+   "is_missing": false,
+   "contribution": -0.35702113058127,
+   "direction": "decreases",
+   "description": "systolic_bp_count = 6 lowered the model log-odds by 0.357 relative to the training-background average."
+  },
+  {
+   "feature": "respiratory_rate_trend_6h",
+   "group": "temporal_trends",
+   "value": -0.4,
+   "is_missing": false,
+   "contribution": -0.23525308283919003,
+   "direction": "decreases",
+   "description": "respiratory_rate_trend_6h = -0.4 lowered the model log-odds by 0.235 relative to the training-background average."
+  },
+  {
+   "feature": "wbc_count_mean_12h",
+   "group": "laboratory",
+   "value": 11.1,
+   "is_missing": false,
+   "contribution": -0.20202442059060557,
+   "direction": "decreases",
+   "description": "wbc_count_mean_12h = 11.1 lowered the model log-odds by 0.202 relative to the training-background average."
+  },
+  {
+   "feature": "hours_since_admission",
+   "group": "admission_timing",
+   "value": 5.0,
+   "is_missing": false,
+   "contribution": -0.19216675185365603,
+   "direction": "decreases",
+   "description": "hours_since_admission = 5 lowered the model log-odds by 0.192 relative to the training-background average."
+  },
+  {
+   "feature": "oxygen_saturation_last",
+   "group": "respiratory",
+   "value": 100.0,
+   "is_missing": false,
+   "contribution": -0.18010188799351454,
+   "direction": "decreases",
+   "description": "oxygen_saturation_last = 100 lowered the model log-odds by 0.180 relative to the training-background average."
+  }
+ ],
+ "group_contributions": {
+  "admission_timing": -0.19216675185365603,
+  "static": 0.3248730767914094,
+  "missingness_frequency": -1.5912447449303,
+  "temporal_trends": -0.5251459764121683,
+  "cardiovascular": 0.3325118725321954,
+  "respiratory": -0.32312612909707245,
+  "temperature": -0.1389851053559687,
+  "laboratory": 0.9363500723440665
+ },
+ "group_labels": {
+  "admission_timing": "Admission timing",
+  "static": "Static (age)",
+  "missingness_frequency": "Missingness & measurement frequency",
+  "temporal_trends": "Temporal trends & variability",
+  "cardiovascular": "Cardiovascular levels",
+  "respiratory": "Respiratory levels",
+  "temperature": "Temperature levels",
+  "laboratory": "Laboratory levels"
+ },
+ "missing_indicators": {
+  "heart_rate": false,
+  "oxygen_saturation": false,
+  "temperature": false,
+  "systolic_bp": false,
+  "diastolic_bp": false,
+  "respiratory_rate": true,
+  "wbc_count": true,
+  "lactate": true,
+  "mean_arterial_pressure": false
+ },
+ "missing_features": [
+  "respiratory_rate_delta",
+  "wbc_count_delta",
+  "lactate_delta",
+  "wbc_count_mean_3h",
+  "lactate_mean_3h",
+  "wbc_count_min_3h",
+  "lactate_min_3h",
+  "wbc_count_max_3h",
+  "lactate_max_3h",
+  "wbc_count_std_3h",
+  "lactate_std_3h",
+  "wbc_count_std_6h",
+  "lactate_std_6h",
+  "wbc_count_std_12h",
+  "lactate_std_12h",
+  "wbc_count_trend_6h",
+  "lactate_trend_6h"
+ ],
+ "summary": "Calibrated risk 0.09 (low, below the alert threshold 0.18). Explained quantity: uncalibrated log-odds, base -2.725, model output -3.902. Largest contribution: mean_arterial_pressure_count (-0.830).",
+ "model": {
+  "name": "xgboost",
+  "algorithm": "xgboost",
+  "calibration": {
+   "method": "sigmoid",
+   "a": 0.45914792949774474,
+   "b": -0.5523075358860272
+  },
+  "threshold": 0.17669450374440254,
+  "n_features": 164,
+  "artifact_sha256": "49139a965a40b5281156621a9433ccb6a2de1314223926480fba59b46d96fa43",
+  "explanation_method": "tree_interventional",
+  "background_size": 200
+ },
+ "versions": {
+  "schema": "6.0",
+  "sepsis_synth": "0.6.0",
+  "shap": "0.54.1",
+  "scikit_learn": "1.10.0"
+ },
+ "disclaimer": "Explains how a model trained on synthetic data uses its inputs. Contributions are associations inside this model, not causes, diagnoses or treatment recommendations.",
+ "api": {
+  "model_id": "xgb-demo",
+  "model_version": "49139a965a40",
+  "provenance_status": "verified",
+  "background": {
+   "used": true,
+   "source": "training split (provenance verified)",
+   "rows": 200,
+   "patients": 95,
+   "sha256": "c02ce11b997b64523682e76dafd650c829127fc11479732496698d37a2d28452"
+  },
+  "units_note": "Contributions are in the model's explained output space (see explained_output): log-odds or decision-score units, or probability for tree models explained on the probability scale. Log-odds contributions are not percentage points.",
+  "warnings": [
+   "SYN-00001 is also an ID in this model's training split; if these observations come from the training cohort the explanation is in-sample"
+  ]
+ }
+}

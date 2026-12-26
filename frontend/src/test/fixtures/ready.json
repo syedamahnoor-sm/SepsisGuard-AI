@@ -1,0 +1,29 @@
+{
+ "status": "ready",
+ "components": {
+  "storage": {
+   "ok": true
+  },
+  "models": {
+   "ok": true,
+   "available": 4,
+   "total": 4,
+   "unavailable": [],
+   "provenance": {
+    "verified": 4,
+    "unverifiable": 0,
+    "failed": 0
+   }
+  },
+  "text_models": {
+   "available": 1
+  },
+  "reports": {
+   "available": 5
+  },
+  "anomaly_fences": {
+   "available": true
+  },
+  "jobs": {}
+ }
+}

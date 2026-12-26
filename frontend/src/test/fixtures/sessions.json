@@ -1,0 +1,25 @@
+{
+ "total": 2,
+ "limit": 50,
+ "offset": 0,
+ "items": [
+  {
+   "session_id": "sim-f8fb779772642833",
+   "cohort_id": "coh-dfb751a7a7a2",
+   "model_id": "xgb-demo",
+   "status": "paused",
+   "created_at": "2026-12-22T19:01:21+00:00",
+   "updated_at": "2026-12-22T19:01:24+00:00",
+   "n_patients": 5
+  },
+  {
+   "session_id": "sim-65b98c74c0f6ad75",
+   "cohort_id": "coh-dfb751a7a7a2",
+   "model_id": "xgb-demo",
+   "status": "paused",
+   "created_at": "2026-12-22T18:33:11+00:00",
+   "updated_at": "2026-12-22T18:33:13+00:00",
+   "n_patients": 8
+  }
+ ]
+}

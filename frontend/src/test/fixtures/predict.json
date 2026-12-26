@@ -1,0 +1,68 @@
+{
+ "model": {
+  "model_id": "xgb-demo",
+  "algorithm": "xgboost",
+  "version": "49139a965a40",
+  "artifact_sha256": "49139a965a40b5281156621a9433ccb6a2de1314223926480fba59b46d96fa43",
+  "threshold": 0.17669450374440254,
+  "calibration": {
+   "method": "sigmoid",
+   "a": 0.45914792949774474,
+   "b": -0.5523075358860272
+  },
+  "risk_bands": [
+   {
+    "category": "low",
+    "upper": 0.08834725187220127
+   },
+   {
+    "category": "moderate",
+    "upper": 0.17669450374440254
+   },
+   {
+    "category": "high",
+    "upper": null
+   }
+  ],
+  "provenance_status": "verified"
+ },
+ "result": {
+  "patient_id": null,
+  "history": {
+   "type": "single_observation",
+   "n_observations": 1,
+   "first_timestamp": "2025-01-01T00:00:00",
+   "last_timestamp": "2025-01-01T00:00:00",
+   "span_hours": 0.0
+  },
+  "predictions": [
+   {
+    "timestamp": "2025-01-01T00:00:00",
+    "probability": 0.00981400456845877,
+    "risk_category": "low",
+    "above_threshold": false
+   }
+  ],
+  "validation_warnings": [
+   {
+    "severity": "warning",
+    "check": "missing_values",
+    "message": "100.0% missing",
+    "column": "wbc_count",
+    "count": 1
+   },
+   {
+    "severity": "warning",
+    "check": "missing_values",
+    "message": "100.0% missing",
+    "column": "lactate",
+    "count": 1
+   }
+  ],
+  "warnings": [
+   "single observation without history: rolling, trend and time-since features describe one point, and hours_since_admission is 0. The model was trained on patient histories, so this estimate is less reliable than one from a history.",
+   "latest observation has no value for wbc_count, lactate. Features carry the patient's last earlier value forward and set missingness indicators; a signal never observed for this patient is imputed inside the model pipeline (training-split median for scaled models; native missing-value handling for tree models)"
+  ]
+ },
+ "disclaimer": "Educational prototype trained on synthetic data only. Probabilities are model outputs, not diagnoses, and must not inform clinical decisions."
+}

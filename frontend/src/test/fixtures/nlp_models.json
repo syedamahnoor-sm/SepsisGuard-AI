@@ -1,0 +1,22 @@
+{
+ "items": [
+  {
+   "model_id": "nlp-demo",
+   "status": "available",
+   "status_reason": null,
+   "configuration": "linear_svm|tfidf_unigram",
+   "classes": [
+    "infection_concern",
+    "non_infectious_concern",
+    "routine"
+   ],
+   "artifact_sha256": "79bde8b46daaa9699d1213479d6b1d6b0cd98f05a20d6ad317ff730856f3b8e1",
+   "created_at": "2026-12-22T18:30:51+00:00",
+   "test_macro_f1": 0.9942606896282463,
+   "trained_on": "training families",
+   "schema_version": "5.0",
+   "disclaimer": "Trained on synthetic notes; labels are note categories, not diagnoses."
+  }
+ ],
+ "total": 1
+}

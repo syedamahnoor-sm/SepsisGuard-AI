@@ -1,0 +1,85 @@
+{
+ "schema_version": "6.0",
+ "type": "text_explanation",
+ "text": "tachycardic and hypotensive, lactate elevated",
+ "predicted_category": "infection_concern",
+ "runner_up_category": "non_infectious_concern",
+ "score_name": "decision function",
+ "class_scores": {
+  "infection_concern": 0.19946219642519925,
+  "non_infectious_concern": -0.3451406474246219,
+  "routine": -0.950195377294627
+ },
+ "intercepts": {
+  "infection_concern": -0.4917980241191935,
+  "non_infectious_concern": -0.28794812095732114,
+  "routine": -0.2938460091048986
+ },
+ "margin": 0.5446028438498212,
+ "additivity_error": 0.0,
+ "influential_terms": [
+  {
+   "term": "tachycardic",
+   "value": 0.5842597013447104,
+   "contribution_to_predicted": 0.24725844542293174,
+   "contribution_to_margin": 0.4710338447435709,
+   "direction": "supports"
+  },
+  {
+   "term": "lactate",
+   "value": 0.5872510944978583,
+   "contribution_to_predicted": 0.31700782600712263,
+   "contribution_to_margin": 0.24070053135188296,
+   "direction": "supports"
+  },
+  {
+   "term": "hypotensive",
+   "value": 0.5601577933008315,
+   "contribution_to_predicted": 0.12699394911433837,
+   "contribution_to_margin": 0.03671837091623964,
+   "direction": "supports"
+  }
+ ],
+ "n_terms_in_vocabulary": 3,
+ "out_of_vocabulary_terms": [
+  "elevated"
+ ],
+ "preprocessing": {
+  "normalized": "tachycardic and hypotensive, lactate elevated",
+  "final": [
+   "tachycardic",
+   "hypotensive",
+   ".",
+   "lactate",
+   "elevated"
+  ],
+  "bigrams": [
+   "tachycardic hypotensive",
+   "lactate elevated"
+  ]
+ },
+ "extracted_concepts": [
+  {
+   "concept": "cardiovascular",
+   "status": "affirmed",
+   "text": "tachycardic",
+   "start": 0,
+   "end": 11
+  },
+  {
+   "concept": "cardiovascular",
+   "status": "affirmed",
+   "text": "hypotensive",
+   "start": 16,
+   "end": 27
+  }
+ ],
+ "note": "Influential terms are classifier features. Extracted concepts are rule-based annotations shown for context; they are not what the classifier used, and neither is a diagnosis.",
+ "api": {
+  "model_id": "nlp-demo",
+  "warnings": [
+   "Text models were trained on template-generated synthetic notes. Accuracy on these templates says little about real clinical writing; unfamiliar phrasing, spelling or abbreviations can be misclassified.",
+   "1 token(s) not in the model vocabulary were ignored"
+  ]
+ }
+}

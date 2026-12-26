@@ -1,0 +1,354 @@
+{
+ "health": {
+  "status": "ready",
+  "components": {
+   "storage": {
+    "ok": true
+   },
+   "models": {
+    "ok": true,
+    "available": 4,
+    "total": 4,
+    "unavailable": [],
+    "provenance": {
+     "verified": 4,
+     "unverifiable": 0,
+     "failed": 0
+    }
+   },
+   "text_models": {
+    "available": 1
+   },
+   "reports": {
+    "available": 5
+   },
+   "anomaly_fences": {
+    "available": true
+   },
+   "jobs": {}
+  }
+ },
+ "patients": {
+  "n_cohorts": 2,
+  "default_cohort": {
+   "cohort_id": "coh-dfb751a7a7a2",
+   "name": "demo monitoring cohort (unseen patients)",
+   "n_patients": 40,
+   "n_observations": 1444
+  },
+  "n_patients_in_session": 5
+ },
+ "risk_distribution": {
+  "source": "simulation sim-f8fb779772642833 at 2025-01-02T00:00:00",
+  "counts": {
+   "high": 2,
+   "low": 3
+  },
+  "n_patients": 5
+ },
+ "risk_distribution_reason": null,
+ "alerts": {
+  "total": 7,
+  "unacknowledged": 6,
+  "by_risk_category": {
+   "high": 7
+  }
+ },
+ "alerts_all_sessions": {
+  "total": 20,
+  "unacknowledged": 18,
+  "by_risk_category": {
+   "high": 20
+  }
+ },
+ "models": [
+  {
+   "model_id": "knn-demo",
+   "status": "available",
+   "status_reason": null,
+   "algorithm": "knn",
+   "version": "23c184fd4721",
+   "artifact_sha256": "23c184fd4721150e1375fccb830f74ae93270fce57ea7e44667716c7d62aba02",
+   "artifact_schema_version": "1.0",
+   "created_at": "2026-12-22T18:30:35+00:00",
+   "threshold": 0.1852249321905668,
+   "calibration": {
+    "method": "sigmoid",
+    "a": 0.32977848974689455,
+    "b": -0.7357700058673146
+   },
+   "risk_bands": [
+    {
+     "category": "low",
+     "upper": 0.0926124660952834
+    },
+    {
+     "category": "moderate",
+     "upper": 0.1852249321905668
+    },
+    {
+     "category": "high",
+     "upper": null
+    }
+   ],
+   "n_features": 164,
+   "provenance_status": "verified",
+   "loaded": true
+  },
+  {
+   "model_id": "lr-demo",
+   "status": "available",
+   "status_reason": null,
+   "algorithm": "logistic_regression",
+   "version": "37cf49aed777",
+   "artifact_sha256": "37cf49aed7777b6a3ce4ff9c89d3a16e48ee55014da1fb46f61a7fb997073d6c",
+   "artifact_schema_version": "1.0",
+   "created_at": "2026-12-22T18:30:22+00:00",
+   "threshold": 0.1631389287498514,
+   "calibration": {
+    "method": "sigmoid",
+    "a": 0.37353728649775525,
+    "b": -1.275971565010784
+   },
+   "risk_bands": [
+    {
+     "category": "low",
+     "upper": 0.0815694643749257
+    },
+    {
+     "category": "moderate",
+     "upper": 0.1631389287498514
+    },
+    {
+     "category": "high",
+     "upper": null
+    }
+   ],
+   "n_features": 164,
+   "provenance_status": "verified",
+   "loaded": true
+  },
+  {
+   "model_id": "rf-demo",
+   "status": "available",
+   "status_reason": null,
+   "algorithm": "random_forest",
+   "version": "651d87b5cddf",
+   "artifact_sha256": "651d87b5cddf63bfb44016ea9bf9969f573b389d7f4ee6da8f31a021be218c9f",
+   "artifact_schema_version": "1.0",
+   "created_at": "2026-12-22T18:30:29+00:00",
+   "threshold": 0.14866125216236692,
+   "calibration": {
+    "method": "sigmoid",
+    "a": 1.007806744873786,
+    "b": -0.7225203348478848
+   },
+   "risk_bands": [
+    {
+     "category": "low",
+     "upper": 0.07433062608118346
+    },
+    {
+     "category": "moderate",
+     "upper": 0.14866125216236692
+    },
+    {
+     "category": "high",
+     "upper": null
+    }
+   ],
+   "n_features": 164,
+   "provenance_status": "verified",
+   "loaded": true
+  },
+  {
+   "model_id": "xgb-demo",
+   "status": "available",
+   "status_reason": null,
+   "algorithm": "xgboost",
+   "version": "49139a965a40",
+   "artifact_sha256": "49139a965a40b5281156621a9433ccb6a2de1314223926480fba59b46d96fa43",
+   "artifact_schema_version": "1.0",
+   "created_at": "2026-12-22T18:30:34+00:00",
+   "threshold": 0.17669450374440254,
+   "calibration": {
+    "method": "sigmoid",
+    "a": 0.45914792949774474,
+    "b": -0.5523075358860272
+   },
+   "risk_bands": [
+    {
+     "category": "low",
+     "upper": 0.08834725187220127
+    },
+    {
+     "category": "moderate",
+     "upper": 0.17669450374440254
+    },
+    {
+     "category": "high",
+     "upper": null
+    }
+   ],
+   "n_features": 164,
+   "provenance_status": "verified",
+   "loaded": true
+  }
+ ],
+ "selected_model_id": "xgb-demo",
+ "session": {
+  "session_id": "sim-f8fb779772642833",
+  "status": "paused",
+  "current_time": "2025-01-02T00:00:00",
+  "progress": 0.5217,
+  "alert_policy": {
+   "threshold": 0.17669450374440254,
+   "cooldown_hours": 6.0
+  }
+ },
+ "n_sessions": 2,
+ "recent_observations": [
+  {
+   "patient_id": "SYN-00001",
+   "timestamp": "2025-01-02T00:00:00",
+   "age": 80.0,
+   "heart_rate": 84.0,
+   "oxygen_saturation": 99.0,
+   "temperature": 36.3,
+   "systolic_bp": 138.0,
+   "diastolic_bp": 79.0,
+   "respiratory_rate": 20.0,
+   "wbc_count": null,
+   "lactate": null,
+   "mean_arterial_pressure": 99.0
+  },
+  {
+   "patient_id": "SYN-00003",
+   "timestamp": "2025-01-02T00:00:00",
+   "age": 19.0,
+   "heart_rate": 70.0,
+   "oxygen_saturation": 97.0,
+   "temperature": 35.8,
+   "systolic_bp": 140.0,
+   "diastolic_bp": 75.0,
+   "respiratory_rate": 18.0,
+   "wbc_count": null,
+   "lactate": null,
+   "mean_arterial_pressure": 97.0
+  },
+  {
+   "patient_id": "SYN-00004",
+   "timestamp": "2025-01-02T00:00:00",
+   "age": 64.0,
+   "heart_rate": 137.0,
+   "oxygen_saturation": 89.0,
+   "temperature": 39.4,
+   "systolic_bp": 82.0,
+   "diastolic_bp": 52.0,
+   "respiratory_rate": 31.0,
+   "wbc_count": null,
+   "lactate": null,
+   "mean_arterial_pressure": 62.0
+  },
+  {
+   "patient_id": "SYN-00005",
+   "timestamp": "2025-01-02T00:00:00",
+   "age": 44.0,
+   "heart_rate": 67.0,
+   "oxygen_saturation": 99.0,
+   "temperature": 36.4,
+   "systolic_bp": 114.0,
+   "diastolic_bp": 77.0,
+   "respiratory_rate": 14.0,
+   "wbc_count": null,
+   "lactate": null,
+   "mean_arterial_pressure": 89.0
+  },
+  {
+   "patient_id": "SYN-00002",
+   "timestamp": "2025-01-01T23:00:00",
+   "age": 31.0,
+   "heart_rate": 67.0,
+   "oxygen_saturation": 98.0,
+   "temperature": 36.5,
+   "systolic_bp": 92.0,
+   "diastolic_bp": 82.0,
+   "respiratory_rate": 17.0,
+   "wbc_count": null,
+   "lactate": null,
+   "mean_arterial_pressure": 85.0
+  }
+ ],
+ "performance": [
+  {
+   "model_id": "knn-demo",
+   "algorithm": "knn",
+   "validation_metrics": {
+    "auroc": 0.8533311636989167,
+    "auprc": 0.7132579589915676,
+    "precision": 0.38769230769230767,
+    "recall": 0.802547770700637,
+    "brier": 0.10002161159072726,
+    "threshold": 0.1852249321905668
+   },
+   "source": "metadata recorded at training (validation split)"
+  },
+  {
+   "model_id": "lr-demo",
+   "algorithm": "logistic_regression",
+   "validation_metrics": {
+    "auroc": 0.8719605746431727,
+    "auprc": 0.7548426759809616,
+    "precision": 0.4827586206896552,
+    "recall": 0.802547770700637,
+    "brier": 0.08920221192239858,
+    "threshold": 0.1631389287498514
+   },
+   "source": "metadata recorded at training (validation split)"
+  },
+  {
+   "model_id": "rf-demo",
+   "algorithm": "random_forest",
+   "validation_metrics": {
+    "auroc": 0.8723883025710168,
+    "auprc": 0.7734488927669368,
+    "precision": 0.5,
+    "recall": 0.802547770700637,
+    "brier": 0.0800342669602773,
+    "threshold": 0.14866125216236692
+   },
+   "source": "metadata recorded at training (validation split)"
+  },
+  {
+   "model_id": "xgb-demo",
+   "algorithm": "xgboost",
+   "validation_metrics": {
+    "auroc": 0.8854990934027616,
+    "auprc": 0.8076346164685372,
+    "precision": 0.56,
+    "recall": 0.802547770700637,
+    "brier": 0.07223367222456004,
+    "threshold": 0.17669450374440254
+   },
+   "source": "metadata recorded at training (validation split)"
+  }
+ ],
+ "experiments": {
+  "supervised": [
+   "supervised-demo"
+  ],
+  "unsupervised": [
+   "unsupervised-demo"
+  ],
+  "nlp": [
+   "nlp-demo"
+  ],
+  "multimodal": [
+   "multimodal-demo"
+  ],
+  "explainability": [
+   "explain-demo"
+  ]
+ },
+ "disclaimer": "Educational prototype on synthetic data only; not clinically validated; model alerts are not diagnoses."
+}
